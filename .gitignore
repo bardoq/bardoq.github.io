@@ -1,0 +1,27 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Node (in case you add tooling later)
+node_modules/
+npm-debug.log*
+
+# Local / private stuff — never publish these
+.env
+.env.*
+*.local
+private/
+notes/
+*.log
+
+# Personal documents (safe default if you ever add files here)
+*.docx
+*.xlsx
+*.csv
+*.pdf
