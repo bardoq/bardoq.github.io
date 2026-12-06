@@ -1,7 +1,6 @@
 /* ==========================================================================
    Portfolio behaviour
    1. Mobile menu   2. Theme toggle   3. Scroll reveal   4. Footer year
-   5. Contact form feedback
    ========================================================================== */
 
 /* 1. Mobile menu ---------------------------------------------------------- */
@@ -23,7 +22,6 @@ nav.querySelectorAll("a").forEach((link) => {
 
 /* 2. Theme toggle --------------------------------------------------------- */
 const themeToggle = document.getElementById("themeToggle");
-const themeIcon = themeToggle.querySelector(".theme-icon");
 const root = document.documentElement;
 
 // Start from the saved choice, otherwise follow the system setting
@@ -33,7 +31,10 @@ const initial = saved || (prefersLight ? "light" : "dark");
 
 function applyTheme(theme) {
   root.setAttribute("data-theme", theme);
-  themeIcon.textContent = theme === "light" ? "☀️" : "🌙";
+  // The button label describes the action it performs next
+  const label = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
   localStorage.setItem("theme", theme);
 }
 
@@ -68,41 +69,3 @@ if ("IntersectionObserver" in window) {
 
 /* 4. Footer year ---------------------------------------------------------- */
 document.getElementById("year").textContent = new Date().getFullYear();
-
-/* 5. Contact form feedback ------------------------------------------------ */
-const form = document.querySelector(".contact-form");
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const note = form.querySelector(".form-note");
-  const button = form.querySelector("button[type='submit']");
-  const payload = Object.fromEntries(new FormData(form).entries());
-
-  button.disabled = true;
-  button.textContent = "Sending...";
-
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
-    });
-
-    const data = await response.json().catch(() => ({}));
-
-    if (response.ok && String(data.success) === "true") {
-      form.reset();
-      note.textContent = "Thanks! Your message has been sent.";
-    } else {
-      // FormSubmit asks for a one-time confirmation on the very first message
-      note.textContent = data.message || "Something went wrong. Please email me instead.";
-    }
-  } catch {
-    note.textContent = "Network error. Please email me instead.";
-  } finally {
-    note.classList.add("sent");
-    button.disabled = false;
-    button.textContent = "Send message";
-  }
-});

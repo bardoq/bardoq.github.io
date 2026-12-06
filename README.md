@@ -17,9 +17,9 @@ Tip: while you work, keep the file open and press **F5** in the browser after ea
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The content and structure (headings, text, links, form) |
+| `index.html` | The content and structure (headings, text, links) |
 | `style.css` | All the colours, spacing, layout and animations |
-| `script.js` | Mobile menu, dark/light toggle, scroll animations, form feedback |
+| `script.js` | Mobile menu, dark/light toggle, scroll animations |
 
 You can rebuild the whole site without ever touching `script.js`.
 
@@ -27,10 +27,12 @@ You can rebuild the whole site without ever touching `script.js`.
 
 ## 3. Make it yours
 
-> **Status:** already personalized for **Oloyede Elisha** — name, email
-> `oloyedeelisha80@gmail.com`, WhatsApp `+234 703 457 4810`, projects and about copy.
-> Still to do: save your picture as `avatar.png` in this folder, and click the one-time
-> confirmation link FormSubmit emails you the first time the contact form is used.
+> **Status:** already personalized for **Oloyede Elisha** — name, X
+> `@ElishaErio58279`, GitHub `bardoq`, projects and about copy.
+> The site uses the Geist design system (Geist Sans / Geist Mono, monochrome surfaces).
+> Avatar is in place as `avatar.png`. There is intentionally no email address or contact
+> form — visitors reach out through X or GitHub. Still to do: replace the placeholder
+> "View project" link on the trading-bot card.
 
 Search for these placeholders and replace them:
 
@@ -40,8 +42,7 @@ Search for these placeholders and replace them:
 | `YourName` | your brand/logo text |
 | `YN` | your initials (the avatar box) |
 | `A short line about what you do` | e.g. "Frontend developer & problem solver" |
-| `you@example.com` | your email (appears twice) |
-| `https://wa.me/2340000000000` | your WhatsApp link: `wa.me/` + country code + number, no `+` or spaces |
+| `https://x.com/yourhandle` | your X profile link |
 | `Lagos, Nigeria` | your city |
 
 Then edit the copy in these sections:
@@ -50,55 +51,41 @@ Then edit the copy in these sections:
 - **Projects** — each `<article class="card">` is one project. Update the title, text,
   chips (technologies), year, and the `href` on `card-link` (point it at a live demo or repo)
 - **Skills** — the three groups of chips
-- **Contact** — email, WhatsApp, and the form
+- **Contact** — X and GitHub links
 
 ### Change the colours
-Open `style.css` and look at the top:
+The site is intentionally black and white. Open `style.css` and look at the top:
 
 ```css
 :root {
-  --accent: #6c8cff;    /* main brand colour */
-  --accent-2: #8f6cff;  /* gradient partner */
-  --bg: #0b0d12;        /* page background */
+  --bg: #000000;       /* page background */
+  --text: #ededed;     /* main text */
+  --muted: #a1a1a1;    /* secondary text */
+  --border: #2e2e2e;   /* hairlines and card outlines */
+  --accent: #ededed;   /* focus ring */
 }
 ```
 
-Change those three values and the whole site updates. The `[data-theme="light"]` block
-further down controls the light theme.
+The `[data-theme="light"]` block further down controls the light theme (white background,
+black text). Keep `accent` equal to `text` to stay monochrome.
 
-### Add a real photo
-1. Save your photo as `photo.jpg` inside this folder.
-2. In `index.html`, replace the avatar block:
-
-```html
-<div class="avatar" aria-hidden="true">YN</div>
-```
-
-with:
-
-```html
-<img class="avatar" src="photo.jpg" alt="Photo of Your Name" />
-```
-
-The `.avatar` style already handles the size and rounded corners.
+### Change the photo
+Replace `avatar.png` with your own picture (a square image works best — it is cropped
+with `object-fit: cover`). Keep the same file name and nothing else needs to change.
+The `.avatar` style handles the size and rounded corners.
 
 ---
 
-## 4. Make the contact form actually send
+## 4. Contact
 
-Right now the form points at a placeholder, so it will only show a hint message.
-The free fix takes about two minutes:
+The site deliberately has no email address and no contact form, so there is no inbox
+address in the page source. Visitors contact you through the X and GitHub links in the
+hero and the Contact section. To change where they point, edit the `href` values in
+`index.html`.
 
-1. Go to <https://formspree.io> and create a free account.
-2. Create a new form and copy the ID it gives you (looks like `xyzabcd`).
-3. In `index.html`, replace `YOUR_FORM_ID`:
-
-```html
-<form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-```
-
-Now messages arrive in your email. Same idea works with <https://getform.io> or
-<https://web3forms.com>.
+If you ever want a form again, a service like <https://formspree.io>,
+<https://getform.io> or <https://web3forms.com> gives you an endpoint that hides the
+destination behind a form ID.
 
 ---
 
@@ -124,8 +111,7 @@ connected later from the host's dashboard; the domain itself costs roughly $10�
 
 - [ ] Real name, role and photo in
 - [ ] At least 2–3 real projects with working links
-- [ ] Email and WhatsApp links tested on your phone
-- [ ] Form connected to Formspree and tested
+- [ ] X and GitHub links tested on your phone
 - [ ] Tried it on a phone — menu opens, nothing overflows
 - [ ] Lighthouse check (Chrome DevTools → Lighthouse) — aim for 90+ accessibility
 
